@@ -1,0 +1,46 @@
+{
+  "tool": "pharos-gasless-guard snapshot",
+  "network": "Pharos Atlantic Testnet",
+  "chain_id": 688689,
+  "rpc": "https://atlantic.dplabs-internal.com",
+  "timestamp_utc": "2026-12-09T14:48:29Z",
+  "block": 34258598,
+  "accounts": {
+    "Account A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balance_wei": "19979000000000000",
+      "balance_phrs": 0.019979,
+      "nonce": 1
+    },
+    "Account B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balance_wei": "19979000000000000",
+      "balance_phrs": 0.019979,
+      "nonce": 1
+    },
+    "Account C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balance_wei": "19979000000000000",
+      "balance_phrs": 0.019979,
+      "nonce": 1
+    },
+    "Warmup wallet (user EOA)": {
+      "address": "0xAD93B068D752C69e93ECCFCa292e1d761bcF8954",
+      "balance_wei": "50000000000000000",
+      "balance_phrs": 0.05,
+      "nonce": 3
+    },
+    "FaucetSponsor": {
+      "address": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+      "balance_wei": "0",
+      "balance_phrs": 0.0,
+      "nonce": 1
+    },
+    "TargetedSponsor": {
+      "address": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+      "balance_wei": "0",
+      "balance_phrs": 0.0,
+      "nonce": 1
+    }
+  }
+}

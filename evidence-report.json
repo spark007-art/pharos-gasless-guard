@@ -1,0 +1,125 @@
+{
+  "tool": "pharos-gasless-evidence",
+  "network": "Pharos Atlantic Testnet",
+  "chain_id": 688689,
+  "rpc": "https://atlantic.dplabs-internal.com",
+  "generated_utc": "2026-12-09T14:27:03Z",
+  "manifest": "manifest-example.json",
+  "snapshots_available": 4,
+  "transactions": [
+    {
+      "hash": "0x152134be3a16fbaacd7b1e55ddc952d1c79a4f4574c99c30aa03dcb2190616dd",
+      "found": true,
+      "pending": false,
+      "block": 34256207,
+      "status": "SUCCESS",
+      "type": "0x0",
+      "type_name": "0x0 legacy",
+      "from": "0x6378d100db94ba95d0fa0e50bdab3fed01dc26e7",
+      "to": "0x76c9cf548b4179f8901cda1f8623568b58215e62",
+      "value_wei": 0,
+      "nonce": 32777,
+      "gas_used": 119859,
+      "gas_price_wei": 1000000000,
+      "fee_wei": 119859000000000,
+      "fee_phrs": 0.000119859,
+      "payer": "sender 0x6378d100db94ba95d0fa0e50bdab3fed01dc26e7",
+      "payer_note": "Normal (non-sponsored) transaction: the sender paid the fee.",
+      "label": "example-legacy",
+      "snapshot_before": null,
+      "snapshot_after": "snapshot-20261209T140649Z.json (block 34256275)",
+      "snapshot_note": "No snapshot pair brackets this tx block \u2014 take a snapshot before and after the evidence txs so the before/after comparison exists.",
+      "account_deltas": []
+    },
+    {
+      "hash": "0x19af3b4713704500cd2d4be9d1294e6303aa8a2d4e4e7e6199d0f1b9d22013d9",
+      "found": true,
+      "pending": false,
+      "block": 34257399,
+      "status": "FAILED",
+      "type": "0x2",
+      "type_name": "0x2 EIP-1559",
+      "from": "0x322be90c46b98928ff5bd808ae8f05a029eb1e7d",
+      "to": "0x3d21c84fd0dd6926046d297f89433bb4fc817e6b",
+      "value_wei": 0,
+      "nonce": 44,
+      "gas_used": 46768,
+      "gas_price_wei": 1000000001,
+      "fee_wei": 46768000046768,
+      "fee_phrs": 4.6768000046768e-05,
+      "payer": "sender 0x322be90c46b98928ff5bd808ae8f05a029eb1e7d",
+      "payer_note": "Normal (non-sponsored) transaction: the sender paid the fee. The tx FAILED but the fee is still charged to the payer. For a sponsored tx, an application-level revert still consumes sponsor quota per the challenge rules \u2014 confirm against quota records, not the receipt alone.",
+      "label": "example-recent",
+      "snapshot_before": "snapshot-20261209T142116Z.json (block 34257139)",
+      "snapshot_after": null,
+      "snapshot_note": "No snapshot pair brackets this tx block \u2014 take a snapshot before and after the evidence txs so the before/after comparison exists.",
+      "account_deltas": []
+    }
+  ],
+  "reconciliation": {
+    "sender_paid_total_phrs": 0.000166627000046768,
+    "sponsor_claimed_total_phrs": 0.0,
+    "unknown_type_total_phrs": 0.0,
+    "per_sender": {
+      "0x6378d100db94ba95d0fa0e50bdab3fed01dc26e7": {
+        "tx_count": 1,
+        "total_fee_phrs": 0.000119859
+      },
+      "0x322be90c46b98928ff5bd808ae8f05a029eb1e7d": {
+        "tx_count": 1,
+        "total_fee_phrs": 4.6768000046768e-05
+      }
+    }
+  },
+  "snapshot_period": {
+    "from_block": 34256275,
+    "to_block": 34257139,
+    "from_file": "snapshot-20261209T140649Z.json",
+    "to_file": "snapshot-20261209T142116Z.json",
+    "accounts": [
+      {
+        "account": "Account A",
+        "address": "0x363B5FB560def98038d2450815be2216378453d4",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "Account B",
+        "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "Account C",
+        "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "Warmup wallet (user EOA)",
+        "address": "0xAD93B068D752C69e93ECCFCa292e1d761bcF8954",
+        "delta_phrs": 0.05,
+        "nonce_before": 0,
+        "nonce_after": 0
+      },
+      {
+        "account": "FaucetSponsor",
+        "address": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "TargetedSponsor",
+        "address": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      }
+    ]
+  },
+  "problems": []
+}

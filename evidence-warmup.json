@@ -1,0 +1,325 @@
+{
+  "tool": "pharos-gasless-evidence",
+  "network": "Pharos Atlantic Testnet",
+  "chain_id": 688689,
+  "rpc": "https://atlantic.dplabs-internal.com",
+  "generated_utc": "2026-12-09T14:48:27Z",
+  "manifest": "manifest-warmup.json",
+  "snapshots_available": 8,
+  "transactions": [
+    {
+      "hash": "0x5f4cffa304691cbcceb6c2f6112400bd5bf4ecb5d9a2519e32b5635edefcba76",
+      "found": true,
+      "pending": false,
+      "block": 34258308,
+      "status": "SUCCESS",
+      "type": "0x53",
+      "type_name": "0x53 sponsored",
+      "from": "0xad93b068d752c69e93eccfca292e1d761bcf8954",
+      "to": "0xad93b068d752c69e93eccfca292e1d761bcf8954",
+      "value_wei": 0,
+      "nonce": 1,
+      "gas_used": 43140,
+      "gas_price_wei": 1000000000,
+      "fee_wei": 43140000000000,
+      "fee_phrs": 4.314e-05,
+      "payer": "sponsor 0x0873e89858d3b08da1b7bd63a8846a12ffdb1356",
+      "payer_note": "Type 0x53 is a native sponsored transaction. The receipt JSON carries a payer field, and it names this sponsor. The field alone is not sufficient proof (challenge rule): corroborate with (1) the sponsor charge event in the receipt logs, (2) sponsor quota reads before and after this tx, (3) the willPay outcome for this tx's PaymentContext. Vault-balance change alone is not sufficient evidence.",
+      "label": "warmup-rejected",
+      "snapshot_before": "snapshot-20261209T144136Z.json (block 34258245)",
+      "snapshot_after": "snapshot-20261209T144339Z.json (block 34258344)",
+      "account_deltas": [
+        {
+          "account": "Account A",
+          "address": "0x363B5FB560def98038d2450815be2216378453d4",
+          "balance_before_phrs": 0.019979,
+          "balance_after_phrs": 0.019979,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "Account B",
+          "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+          "balance_before_phrs": 0.019979,
+          "balance_after_phrs": 0.019979,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "Account C",
+          "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+          "balance_before_phrs": 0.019979,
+          "balance_after_phrs": 0.019979,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "Warmup wallet (user EOA)",
+          "address": "0xAD93B068D752C69e93ECCFCa292e1d761bcF8954",
+          "balance_before_phrs": 0.05,
+          "balance_after_phrs": 0.05,
+          "delta_phrs": 0.0,
+          "nonce_before": 0,
+          "nonce_after": 2,
+          "flag": "CONSISTENT with sponsor-paid (sender lost only the value sent)"
+        },
+        {
+          "account": "FaucetSponsor",
+          "address": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+          "balance_before_phrs": 0.0,
+          "balance_after_phrs": 0.0,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "TargetedSponsor",
+          "address": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+          "balance_before_phrs": 0.0,
+          "balance_after_phrs": 0.0,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "hash": "0xfa0dc1b40dd5ba3fdceb8368cb2f468dd871e5c1017a36c939a08017356ef948",
+      "found": true,
+      "pending": false,
+      "block": 34258538,
+      "status": "SUCCESS",
+      "type": "0x53",
+      "type_name": "0x53 sponsored",
+      "from": "0xad93b068d752c69e93eccfca292e1d761bcf8954",
+      "to": "0xad93b068d752c69e93eccfca292e1d761bcf8954",
+      "value_wei": 1,
+      "nonce": 2,
+      "gas_used": 41995,
+      "gas_price_wei": 1000000000,
+      "fee_wei": 41995000000000,
+      "fee_phrs": 4.1995e-05,
+      "payer": "sponsor 0x0873e89858d3b08da1b7bd63a8846a12ffdb1356",
+      "payer_note": "Type 0x53 is a native sponsored transaction. The receipt JSON carries a payer field, and it names this sponsor. The field alone is not sufficient proof (challenge rule): corroborate with (1) the sponsor charge event in the receipt logs, (2) sponsor quota reads before and after this tx, (3) the willPay outcome for this tx's PaymentContext. Vault-balance change alone is not sufficient evidence.",
+      "label": "warmup-rejection-probe-value1",
+      "snapshot_before": "snapshot-20261209T144339Z.json (block 34258344)",
+      "snapshot_after": "snapshot-20261209T144745Z.json (block 34258572)",
+      "account_deltas": [
+        {
+          "account": "Account A",
+          "address": "0x363B5FB560def98038d2450815be2216378453d4",
+          "balance_before_phrs": 0.019979,
+          "balance_after_phrs": 0.019979,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "Account B",
+          "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+          "balance_before_phrs": 0.019979,
+          "balance_after_phrs": 0.019979,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "Account C",
+          "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+          "balance_before_phrs": 0.019979,
+          "balance_after_phrs": 0.019979,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "Warmup wallet (user EOA)",
+          "address": "0xAD93B068D752C69e93ECCFCa292e1d761bcF8954",
+          "balance_before_phrs": 0.05,
+          "balance_after_phrs": 0.05,
+          "delta_phrs": 0.0,
+          "nonce_before": 2,
+          "nonce_after": 3,
+          "flag": "CHECK: sender balance moved by more/less than the value sent \u2014 the sponsor may NOT have paid the fee, or other txs happened between these snapshots; confirm against quota records"
+        },
+        {
+          "account": "FaucetSponsor",
+          "address": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+          "balance_before_phrs": 0.0,
+          "balance_after_phrs": 0.0,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "TargetedSponsor",
+          "address": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+          "balance_before_phrs": 0.0,
+          "balance_after_phrs": 0.0,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        }
+      ]
+    },
+    {
+      "hash": "0xdf3f05da530cff79c0f6b81cf6596daa56b553716b91c7e0bbd45d626f9c8f91",
+      "found": true,
+      "pending": false,
+      "block": 34258290,
+      "status": "SUCCESS",
+      "type": "0x53",
+      "type_name": "0x53 sponsored",
+      "from": "0xad93b068d752c69e93eccfca292e1d761bcf8954",
+      "to": "0xad93b068d752c69e93eccfca292e1d761bcf8954",
+      "value_wei": 0,
+      "nonce": 0,
+      "gas_used": 58730,
+      "gas_price_wei": 1000000000,
+      "fee_wei": 58730000000000,
+      "fee_phrs": 5.873e-05,
+      "payer": "sponsor 0x0873e89858d3b08da1b7bd63a8846a12ffdb1356",
+      "payer_note": "Type 0x53 is a native sponsored transaction. The receipt JSON carries a payer field, and it names this sponsor. The field alone is not sufficient proof (challenge rule): corroborate with (1) the sponsor charge event in the receipt logs, (2) sponsor quota reads before and after this tx, (3) the willPay outcome for this tx's PaymentContext. Vault-balance change alone is not sufficient evidence.",
+      "label": "warmup-valid",
+      "snapshot_before": "snapshot-20261209T144136Z.json (block 34258245)",
+      "snapshot_after": "snapshot-20261209T144339Z.json (block 34258344)",
+      "account_deltas": [
+        {
+          "account": "Account A",
+          "address": "0x363B5FB560def98038d2450815be2216378453d4",
+          "balance_before_phrs": 0.019979,
+          "balance_after_phrs": 0.019979,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "Account B",
+          "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+          "balance_before_phrs": 0.019979,
+          "balance_after_phrs": 0.019979,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "Account C",
+          "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+          "balance_before_phrs": 0.019979,
+          "balance_after_phrs": 0.019979,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "Warmup wallet (user EOA)",
+          "address": "0xAD93B068D752C69e93ECCFCa292e1d761bcF8954",
+          "balance_before_phrs": 0.05,
+          "balance_after_phrs": 0.05,
+          "delta_phrs": 0.0,
+          "nonce_before": 0,
+          "nonce_after": 2,
+          "flag": "CONSISTENT with sponsor-paid (sender lost only the value sent)"
+        },
+        {
+          "account": "FaucetSponsor",
+          "address": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+          "balance_before_phrs": 0.0,
+          "balance_after_phrs": 0.0,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        },
+        {
+          "account": "TargetedSponsor",
+          "address": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+          "balance_before_phrs": 0.0,
+          "balance_after_phrs": 0.0,
+          "delta_phrs": 0.0,
+          "nonce_before": 1,
+          "nonce_after": 1,
+          "flag": ""
+        }
+      ]
+    }
+  ],
+  "reconciliation": {
+    "sender_paid_total_phrs": 0.0,
+    "sponsor_claimed_total_phrs": 0.000143865,
+    "unknown_type_total_phrs": 0.0,
+    "per_sender": {
+      "0xad93b068d752c69e93eccfca292e1d761bcf8954": {
+        "tx_count": 3,
+        "total_fee_phrs": 0.000143865
+      }
+    }
+  },
+  "snapshot_period": {
+    "from_block": 34256275,
+    "to_block": 34258572,
+    "from_file": "snapshot-20261209T140649Z.json",
+    "to_file": "snapshot-20261209T144745Z.json",
+    "accounts": [
+      {
+        "account": "Account A",
+        "address": "0x363B5FB560def98038d2450815be2216378453d4",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "Account B",
+        "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "Account C",
+        "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "Warmup wallet (user EOA)",
+        "address": "0xAD93B068D752C69e93ECCFCa292e1d761bcF8954",
+        "delta_phrs": 0.05,
+        "nonce_before": 0,
+        "nonce_after": 3
+      },
+      {
+        "account": "FaucetSponsor",
+        "address": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "TargetedSponsor",
+        "address": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      }
+    ]
+  },
+  "problems": []
+}
