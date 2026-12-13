@@ -1,0 +1,7 @@
+{
+  "boundary-A-c-spoof": "0x3f48db3fca62364ba49b653a00cf502f6f26fa6cccf64487eacba9e820fd57d3",
+  "boundary-A-a-tamper": "0xaec2970672c1c1a55270d19a79ddcda58093f321eaf6a3eac0d8d17a832fe277",
+  "control-B": "0xa721b0af683535df6901955052cdc938f8fd2d64fbf560e0e14fd9cb033f178b",
+  "boundary-B-a-revert": "0x337777c387f902214eed522fd03e728a55fce429b95d592a5985a693a900fef5",
+  "boundary-B-a-direct-willpay": "0x2f897f3bd517aa7549ef4a212a493c826ae62e0e209fb7aaf358522c6649b34d"
+}

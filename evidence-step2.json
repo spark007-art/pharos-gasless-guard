@@ -1,0 +1,201 @@
+{
+  "tool": "pharos-gasless-evidence",
+  "network": "Pharos Atlantic Testnet",
+  "chain_id": 688689,
+  "rpc": "https://atlantic.dplabs-internal.com",
+  "generated_utc": "2026-12-13T17:44:19Z",
+  "manifest": "manifest-step2.json",
+  "snapshots_available": 9,
+  "transactions": [
+    {
+      "hash": "0x3f48db3fca62364ba49b653a00cf502f6f26fa6cccf64487eacba9e820fd57d3",
+      "found": true,
+      "pending": false,
+      "block": 34575196,
+      "status": "FAILED",
+      "type": "0x53",
+      "type_name": "0x53 sponsored",
+      "from": "0xb5171df8206182d3d426f8978154c379b1dc4277",
+      "to": "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+      "value_wei": 0,
+      "nonce": 1,
+      "gas_used": 29120,
+      "gas_price_wei": 1000000000,
+      "fee_wei": 29120000000000,
+      "fee_phrs": 2.912e-05,
+      "payer": "sender 0xb5171df8206182d3d426f8978154c379b1dc4277 (sponsor 0xfa219f1493d5ee63cebc266327e40f0a299d431b DECLINED)",
+      "payer_note": "Type 0x53, but the sponsor declined: sender balance delta across block 34575196 is -29120000000000 wei = -fee (value not transferred on decline), and no sponsor log is in the receipt. The receipt payer field alone would misattribute this fee to the sponsor. The tx FAILED at the sponsor decline; the target never ran and no quota was consumed.",
+      "label": "boundary-A-c-spoof",
+      "snapshot_before": "snapshot-20261209T144829Z.json (block 34258598)",
+      "snapshot_after": null,
+      "snapshot_note": "No snapshot pair brackets this tx block \u2014 take a snapshot before and after the evidence txs so the before/after comparison exists.",
+      "account_deltas": []
+    },
+    {
+      "hash": "0xaec2970672c1c1a55270d19a79ddcda58093f321eaf6a3eac0d8d17a832fe277",
+      "found": true,
+      "pending": false,
+      "block": 34575223,
+      "status": "FAILED",
+      "type": "0x53",
+      "type_name": "0x53 sponsored",
+      "from": "0x363b5fb560def98038d2450815be2216378453d4",
+      "to": "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+      "value_wei": 1,
+      "nonce": 1,
+      "gas_used": 27399,
+      "gas_price_wei": 1000000000,
+      "fee_wei": 27399000000000,
+      "fee_phrs": 2.7399e-05,
+      "payer": "sender 0x363b5fb560def98038d2450815be2216378453d4 (sponsor 0xfa219f1493d5ee63cebc266327e40f0a299d431b DECLINED)",
+      "payer_note": "Type 0x53, but the sponsor declined: sender balance delta across block 34575223 is -27399000000000 wei = -fee (value not transferred on decline), and no sponsor log is in the receipt. The receipt payer field alone would misattribute this fee to the sponsor. The tx FAILED at the sponsor decline; the target never ran and no quota was consumed.",
+      "label": "boundary-A-a-tamper",
+      "snapshot_before": "snapshot-20261209T144829Z.json (block 34258598)",
+      "snapshot_after": null,
+      "snapshot_note": "No snapshot pair brackets this tx block \u2014 take a snapshot before and after the evidence txs so the before/after comparison exists.",
+      "account_deltas": []
+    },
+    {
+      "hash": "0xa721b0af683535df6901955052cdc938f8fd2d64fbf560e0e14fd9cb033f178b",
+      "found": true,
+      "pending": false,
+      "block": 34575244,
+      "status": "SUCCESS",
+      "type": "0x53",
+      "type_name": "0x53 sponsored",
+      "from": "0x8a0d753a2081efc7bbb8a8b2391d37090d258b34",
+      "to": "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+      "value_wei": 0,
+      "nonce": 1,
+      "gas_used": 34266,
+      "gas_price_wei": 1000000000,
+      "fee_wei": 34266000000000,
+      "fee_phrs": 3.4266e-05,
+      "payer": "sponsor 0xfa219f1493d5ee63cebc266327e40f0a299d431b",
+      "payer_note": "Type 0x53 sponsored transaction, approved: sender balance delta across block 34575244 is 0 wei (value only, fee 34266000000000 wei not charged to sender), 1 sponsor log(s) in receipt. Corroborate with sponsor quota reads before/after; vault-balance change alone is not sufficient evidence.",
+      "label": "control-B",
+      "snapshot_before": "snapshot-20261209T144829Z.json (block 34258598)",
+      "snapshot_after": null,
+      "snapshot_note": "No snapshot pair brackets this tx block \u2014 take a snapshot before and after the evidence txs so the before/after comparison exists.",
+      "account_deltas": []
+    },
+    {
+      "hash": "0x337777c387f902214eed522fd03e728a55fce429b95d592a5985a693a900fef5",
+      "found": true,
+      "pending": false,
+      "block": 34575268,
+      "status": "FAILED",
+      "type": "0x53",
+      "type_name": "0x53 sponsored",
+      "from": "0x363b5fb560def98038d2450815be2216378453d4",
+      "to": "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+      "value_wei": 0,
+      "nonce": 2,
+      "gas_used": 34233,
+      "gas_price_wei": 1000000000,
+      "fee_wei": 34233000000000,
+      "fee_phrs": 3.4233e-05,
+      "payer": "sponsor 0xfa219f1493d5ee63cebc266327e40f0a299d431b",
+      "payer_note": "Type 0x53 sponsored transaction, approved: sender balance delta across block 34575268 is 0 wei (value only, fee 34233000000000 wei not charged to sender), 1 sponsor log(s) in receipt. Corroborate with sponsor quota reads before/after; vault-balance change alone is not sufficient evidence. The tx FAILED after approval (target revert): the fee is still charged to the sponsor and quota stays consumed \u2014 confirm against quota records.",
+      "label": "boundary-B-a-revert",
+      "snapshot_before": "snapshot-20261209T144829Z.json (block 34258598)",
+      "snapshot_after": null,
+      "snapshot_note": "No snapshot pair brackets this tx block \u2014 take a snapshot before and after the evidence txs so the before/after comparison exists.",
+      "account_deltas": []
+    },
+    {
+      "hash": "0x2f897f3bd517aa7549ef4a212a493c826ae62e0e209fb7aaf358522c6649b34d",
+      "found": true,
+      "pending": false,
+      "block": 34575279,
+      "status": "SUCCESS",
+      "type": "0x2",
+      "type_name": "0x2 EIP-1559",
+      "from": "0x363b5fb560def98038d2450815be2216378453d4",
+      "to": "0xfa219f1493d5ee63cebc266327e40f0a299d431b",
+      "value_wei": 0,
+      "nonce": 3,
+      "gas_used": 29950,
+      "gas_price_wei": 1000000000,
+      "fee_wei": 29950000000000,
+      "fee_phrs": 2.995e-05,
+      "payer": "sender 0x363b5fb560def98038d2450815be2216378453d4",
+      "payer_note": "Normal (non-sponsored) transaction: the sender paid the fee.",
+      "label": "boundary-B-a-direct-willpay",
+      "snapshot_before": "snapshot-20261209T144829Z.json (block 34258598)",
+      "snapshot_after": null,
+      "snapshot_note": "No snapshot pair brackets this tx block \u2014 take a snapshot before and after the evidence txs so the before/after comparison exists.",
+      "account_deltas": []
+    }
+  ],
+  "reconciliation": {
+    "sender_paid_total_phrs": 2.995e-05,
+    "sponsor_claimed_total_phrs": 0.000125018,
+    "unknown_type_total_phrs": 0.0,
+    "per_sender": {
+      "0xb5171df8206182d3d426f8978154c379b1dc4277": {
+        "tx_count": 1,
+        "total_fee_phrs": 2.912e-05
+      },
+      "0x363b5fb560def98038d2450815be2216378453d4": {
+        "tx_count": 3,
+        "total_fee_phrs": 9.1582e-05
+      },
+      "0x8a0d753a2081efc7bbb8a8b2391d37090d258b34": {
+        "tx_count": 1,
+        "total_fee_phrs": 3.4266e-05
+      }
+    }
+  },
+  "snapshot_period": {
+    "from_block": 34256275,
+    "to_block": 34258598,
+    "from_file": "snapshot-20261209T140649Z.json",
+    "to_file": "snapshot-20261209T144829Z.json",
+    "accounts": [
+      {
+        "account": "Account A",
+        "address": "0x363B5FB560def98038d2450815be2216378453d4",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "Account B",
+        "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "Account C",
+        "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "Warmup wallet (user EOA)",
+        "address": "0xAD93B068D752C69e93ECCFCa292e1d761bcF8954",
+        "delta_phrs": 0.05,
+        "nonce_before": 0,
+        "nonce_after": 3
+      },
+      {
+        "account": "FaucetSponsor",
+        "address": "0x0873E89858D3B08da1B7Bd63a8846a12FfdB1356",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      },
+      {
+        "account": "TargetedSponsor",
+        "address": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+        "delta_phrs": 0.0,
+        "nonce_before": 1,
+        "nonce_after": 1
+      }
+    ]
+  },
+  "problems": []
+}

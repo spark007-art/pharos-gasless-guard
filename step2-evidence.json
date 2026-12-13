@@ -1,0 +1,511 @@
+{
+ "date": "2026-12-13T17:41:28Z",
+ "chainId": 688689,
+ "sponsor": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+ "referenceApp": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+ "preflight": {
+  "block": 34575160,
+  "gasPrice": 10000000000,
+  "baseFeePerGas": 1000000000,
+  "paused": false,
+  "allowedTarget": "0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983",
+  "allowedSelector": "0xa444f5e9",
+  "maxGasLimitPerTx": 300000,
+  "lockedBalanceWei": 409992943548000000000,
+  "vault": {
+   "lockedWei": 409992943548000000000,
+   "maxGasPriceWei": 20000000000,
+   "pendingExitWei": 0,
+   "exitReadyBlock": 0
+  },
+  "snapshot": {
+   "block": 34575160,
+   "accounts": {
+    "A": {
+     "address": "0x363B5FB560def98038d2450815be2216378453d4",
+     "balanceWei": 19979000000000000,
+     "nonce": 1,
+     "remainingBudgetWei": 20000000000000000
+    },
+    "B": {
+     "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+     "balanceWei": 19979000000000000,
+     "nonce": 1,
+     "remainingBudgetWei": 10000000000000000
+    },
+    "C": {
+     "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+     "balanceWei": 19979000000000000,
+     "nonce": 1,
+     "remainingBudgetWei": 0
+    }
+   }
+  }
+ },
+ "steps": [
+  {
+   "label": "c-spoof-payerdata",
+   "sender": "C",
+   "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+   "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+   "value": 0,
+   "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+   "payerData": "0x000000000000000000000000363b5fb560def98038d2450815be2216378453d40000000000000000000000000000000000000000000000000000000000000001",
+   "nonce": 1,
+   "gas": {
+    "maxFeePerGas": 10000000000,
+    "gasPrice": 10000000000,
+    "baseFeePerGas": 1000000000,
+    "estimatedGas": null,
+    "estimateError": "eth_estimateGas: {'code': 3, 'data': '0x', 'message': 'execution reverted: '}",
+    "gasLimit": 150000,
+    "reserveWei": 1500000000000000
+   },
+   "policyPreview": {
+    "decision": "InsufficientBudget",
+    "reserveWei": 1500000000000000,
+    "remainingWei": 0
+   },
+   "snapshotBefore": {
+    "block": 34575188,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19979000000000000,
+      "nonce": 1,
+      "remainingBudgetWei": 20000000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 1,
+      "remainingBudgetWei": 10000000000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19979000000000000,
+      "nonce": 1,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "txHash": "0x3f48db3fca62364ba49b653a00cf502f6f26fa6cccf64487eacba9e820fd57d3",
+   "snapshotAfter": {
+    "block": 34575199,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19979000000000000,
+      "nonce": 1,
+      "remainingBudgetWei": 20000000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 1,
+      "remainingBudgetWei": 10000000000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19949880000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "outcome": "INCLUDED",
+   "forensics": {
+    "txHash": "0x3f48db3fca62364ba49b653a00cf502f6f26fa6cccf64487eacba9e820fd57d3",
+    "block": 34575196,
+    "status": 0,
+    "type": "0x53",
+    "gasUsed": 29120,
+    "effectiveGasPrice": 1000000000,
+    "feeWei": 29120000000000,
+    "payer": "0xfa219f1493d5ee63cebc266327e40f0a299d431b",
+    "senderDeltaWei": -29120000000000,
+    "logs": []
+   }
+  },
+  {
+   "label": "a-tamper-value1wei",
+   "sender": "A",
+   "address": "0x363B5FB560def98038d2450815be2216378453d4",
+   "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+   "value": 1,
+   "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+   "payerData": "0x",
+   "nonce": 1,
+   "gas": {
+    "maxFeePerGas": 10000000000,
+    "gasPrice": 10000000000,
+    "baseFeePerGas": 1000000000,
+    "estimatedGas": null,
+    "estimateError": "eth_estimateGas: {'code': 3, 'data': '0x', 'message': 'execution reverted: '}",
+    "gasLimit": 150000,
+    "reserveWei": 1500000000000000
+   },
+   "policyPreview": {
+    "decision": "NonZeroValue",
+    "reserveWei": 0,
+    "remainingWei": 20000000000000000
+   },
+   "snapshotBefore": {
+    "block": 34575205,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19979000000000000,
+      "nonce": 1,
+      "remainingBudgetWei": 20000000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 1,
+      "remainingBudgetWei": 10000000000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19949880000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "txHash": "0xaec2970672c1c1a55270d19a79ddcda58093f321eaf6a3eac0d8d17a832fe277",
+   "snapshotAfter": {
+    "block": 34575226,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19951601000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 20000000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 1,
+      "remainingBudgetWei": 10000000000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19949880000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "outcome": "INCLUDED",
+   "forensics": {
+    "txHash": "0xaec2970672c1c1a55270d19a79ddcda58093f321eaf6a3eac0d8d17a832fe277",
+    "block": 34575223,
+    "status": 0,
+    "type": "0x53",
+    "gasUsed": 27399,
+    "effectiveGasPrice": 1000000000,
+    "feeWei": 27399000000000,
+    "payer": "0xfa219f1493d5ee63cebc266327e40f0a299d431b",
+    "senderDeltaWei": -27399000000000,
+    "logs": []
+   }
+  },
+  {
+   "label": "b-control",
+   "sender": "B",
+   "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+   "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+   "value": 0,
+   "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000001",
+   "payerData": "0x",
+   "nonce": 1,
+   "gas": {
+    "maxFeePerGas": 10000000000,
+    "gasPrice": 10000000000,
+    "baseFeePerGas": 1000000000,
+    "estimatedGas": 44564,
+    "estimateError": null,
+    "gasLimit": 53477,
+    "reserveWei": 534770000000000
+   },
+   "policyPreview": {
+    "decision": "Approved",
+    "reserveWei": 534770000000000,
+    "remainingWei": 10000000000000000
+   },
+   "snapshotBefore": {
+    "block": 34575230,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19951601000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 20000000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 1,
+      "remainingBudgetWei": 10000000000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19949880000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "txHash": "0xa721b0af683535df6901955052cdc938f8fd2d64fbf560e0e14fd9cb033f178b",
+   "snapshotAfter": {
+    "block": 34575248,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19951601000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 20000000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 9465230000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19949880000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "outcome": "INCLUDED",
+   "forensics": {
+    "txHash": "0xa721b0af683535df6901955052cdc938f8fd2d64fbf560e0e14fd9cb033f178b",
+    "block": 34575244,
+    "status": 1,
+    "type": "0x53",
+    "gasUsed": 34266,
+    "effectiveGasPrice": 1000000000,
+    "feeWei": 34266000000000,
+    "payer": "0xfa219f1493d5ee63cebc266327e40f0a299d431b",
+    "senderDeltaWei": 0,
+    "logs": [
+     {
+      "address": "0xfa219f1493d5ee63cebc266327e40f0a299d431b",
+      "topics": [
+       "0x4efe7c07b1c032b2c32c584cfba83ea44201aebdfc312825258a9961cceba599",
+       "0x0000000000000000000000008a0d753a2081efc7bbb8a8b2391d37090d258b34",
+       "0x0000000000000000000000000000000000000000000000000000000000000001"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000001e65ed7e2f4000000000000000000000000000000000000000000000000000021a09397de0c00",
+      "quotaReserved": {
+       "sender": "0x8a0d753a2081efc7bbb8a8b2391d37090d258b34",
+       "nonce": 1,
+       "reservedWei": 534770000000000,
+       "remainingWei": 9465230000000000
+      }
+     }
+    ]
+   }
+  },
+  {
+   "label": "a-approved-then-reverts",
+   "sender": "A",
+   "address": "0x363B5FB560def98038d2450815be2216378453d4",
+   "to": "0x8C8bd92385A2945b1C9Dc3e6E33b4b24E09c0983",
+   "value": 0,
+   "data": "0xa444f5e90000000000000000000000000000000000000000000000000000000000000000",
+   "payerData": "0x",
+   "nonce": 2,
+   "gas": {
+    "maxFeePerGas": 10000000000,
+    "gasPrice": 10000000000,
+    "baseFeePerGas": 1000000000,
+    "estimatedGas": null,
+    "estimateError": null,
+    "gasLimit": 150000,
+    "reserveWei": 1500000000000000
+   },
+   "policyPreview": {
+    "decision": "Approved",
+    "reserveWei": 1500000000000000,
+    "remainingWei": 20000000000000000
+   },
+   "snapshotBefore": {
+    "block": 34575253,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19951601000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 20000000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 9465230000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19949880000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "txHash": "0x337777c387f902214eed522fd03e728a55fce429b95d592a5985a693a900fef5",
+   "snapshotAfter": {
+    "block": 34575270,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19951601000000000,
+      "nonce": 3,
+      "remainingBudgetWei": 18500000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 9465230000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19949880000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "outcome": "INCLUDED",
+   "forensics": {
+    "txHash": "0x337777c387f902214eed522fd03e728a55fce429b95d592a5985a693a900fef5",
+    "block": 34575268,
+    "status": 0,
+    "type": "0x53",
+    "gasUsed": 34233,
+    "effectiveGasPrice": 1000000000,
+    "feeWei": 34233000000000,
+    "payer": "0xfa219f1493d5ee63cebc266327e40f0a299d431b",
+    "senderDeltaWei": 0,
+    "logs": [
+     {
+      "address": "0xfa219f1493d5ee63cebc266327e40f0a299d431b",
+      "topics": [
+       "0x4efe7c07b1c032b2c32c584cfba83ea44201aebdfc312825258a9961cceba599",
+       "0x000000000000000000000000363b5fb560def98038d2450815be2216378453d4",
+       "0x0000000000000000000000000000000000000000000000000000000000000002"
+      ],
+      "data": "0x0000000000000000000000000000000000000000000000000005543df729c0000000000000000000000000000000000000000000000000000041b9a6e8584000",
+      "quotaReserved": {
+       "sender": "0x363b5fb560def98038d2450815be2216378453d4",
+       "nonce": 2,
+       "reservedWei": 1500000000000000,
+       "remainingWei": 18500000000000000
+      }
+     }
+    ]
+   }
+  },
+  {
+   "label": "a-direct-willpay",
+   "sender": "A",
+   "address": "0x363B5FB560def98038d2450815be2216378453d4",
+   "to": "0xfa219F1493D5ee63cEbC266327E40F0A299D431B",
+   "value": 0,
+   "data": "0x1e0cf379000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000a8231000000000000000000000000363b5fb560def98038d2450815be2216378453d4000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000186a0000000000000000000000000000000000000000000000000000000003b9aca000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001c000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000020000000000000000000000000fa219f1493d5ee63cebc266327e40f0a299d431b0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "nonce": 3,
+   "gas": {
+    "maxFeePerGas": 10000000000,
+    "gasLimit": 120000
+   },
+   "snapshotBefore": {
+    "block": 34575275,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19951601000000000,
+      "nonce": 3,
+      "remainingBudgetWei": 18500000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 9465230000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19949880000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "txHash": "0x2f897f3bd517aa7549ef4a212a493c826ae62e0e209fb7aaf358522c6649b34d",
+   "snapshotAfter": {
+    "block": 34575287,
+    "accounts": {
+     "A": {
+      "address": "0x363B5FB560def98038d2450815be2216378453d4",
+      "balanceWei": 19921651000000000,
+      "nonce": 4,
+      "remainingBudgetWei": 18500000000000000
+     },
+     "B": {
+      "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+      "balanceWei": 19979000000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 9465230000000000
+     },
+     "C": {
+      "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+      "balanceWei": 19949880000000000,
+      "nonce": 2,
+      "remainingBudgetWei": 0
+     }
+    }
+   },
+   "outcome": "INCLUDED",
+   "forensics": {
+    "txHash": "0x2f897f3bd517aa7549ef4a212a493c826ae62e0e209fb7aaf358522c6649b34d",
+    "block": 34575279,
+    "status": 1,
+    "type": "0x2",
+    "gasUsed": 29950,
+    "effectiveGasPrice": 1000000000,
+    "feeWei": 29950000000000,
+    "payer": null,
+    "senderDeltaWei": -29950000000000,
+    "logs": []
+   }
+  }
+ ],
+ "finalSnapshot": {
+  "block": 34575289,
+  "accounts": {
+   "A": {
+    "address": "0x363B5FB560def98038d2450815be2216378453d4",
+    "balanceWei": 19921651000000000,
+    "nonce": 4,
+    "remainingBudgetWei": 18500000000000000
+   },
+   "B": {
+    "address": "0x8A0D753A2081EFC7bbB8a8b2391D37090d258b34",
+    "balanceWei": 19979000000000000,
+    "nonce": 2,
+    "remainingBudgetWei": 9465230000000000
+   },
+   "C": {
+    "address": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+    "balanceWei": 19949880000000000,
+    "nonce": 2,
+    "remainingBudgetWei": 0
+   }
+  }
+ }
+}

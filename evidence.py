@@ -157,17 +157,34 @@ def resolve_tx(txhash):
     value = int(tx["value"], 16)
     if t == "0x53":
         receipt_payer = rc.get("payer")
-        if receipt_payer:
+        # The receipt payer field is present even when the sponsor DECLINED
+        # and the sender paid (Step 2 evidence, 2026-12-14). Who actually
+        # paid is decided by the sender's balance delta across the tx block:
+        # delta == -(fee+value) -> sender paid (decline);
+        # delta == -value       -> sponsor paid (approved, even if target reverted).
+        blk = int(rc["blockNumber"], 16)
+        bal_before = int(rpc("eth_getBalance", [sender, hex(blk - 1)]), 16)
+        bal_after = int(rpc("eth_getBalance", [sender, hex(blk)]), 16)
+        sender_delta = bal_after - bal_before
+        sponsor_logs = [lg for lg in rc.get("logs", [])
+                        if receipt_payer and lg["address"].lower() == receipt_payer.lower()]
+        if receipt_payer and fee_wei is not None and sender_delta in (-fee_wei, -(fee_wei + value)):
+            payer = f"sender {sender} (sponsor {receipt_payer} DECLINED)"
+            payer_note = (
+                "Type 0x53, but the sponsor declined: sender balance delta "
+                f"across block {blk} is {sender_delta} wei = -fee (value not transferred on decline), "
+                "and no sponsor log is in the receipt. The receipt payer "
+                "field alone would misattribute this fee to the sponsor."
+            )
+        elif receipt_payer:
             payer = f"sponsor {receipt_payer}"
             payer_note = (
-                "Type 0x53 is a native sponsored transaction. The receipt "
-                "JSON carries a payer field, and it names this sponsor. "
-                "The field alone is not sufficient proof (challenge rule): "
-                "corroborate with (1) the sponsor charge event in the "
-                "receipt logs, (2) sponsor quota reads before and after "
-                "this tx, (3) the willPay outcome for this tx's "
-                "PaymentContext. Vault-balance change alone is not "
-                "sufficient evidence."
+                "Type 0x53 sponsored transaction, approved: sender balance "
+                f"delta across block {blk} is {sender_delta} wei "
+                f"(value only, fee {fee_wei} wei not charged to sender), "
+                f"{len(sponsor_logs)} sponsor log(s) in receipt. Corroborate "
+                "with sponsor quota reads before/after; vault-balance change "
+                "alone is not sufficient evidence."
             )
         else:
             payer = "UNCONFIRMED — no payer field on receipt"
@@ -184,12 +201,13 @@ def resolve_tx(txhash):
         payer = f"sender {sender}"
         payer_note = ("Normal (non-sponsored) transaction: the sender paid "
                       "the fee.")
-    if status == "FAILED":
-        payer_note += (" The tx FAILED but the fee is still charged to the "
-                       "payer. For a sponsored tx, an application-level "
-                       "revert still consumes sponsor quota per the "
-                       "challenge rules — confirm against quota records, "
-                       "not the receipt alone.")
+    if status == "FAILED" and payer.startswith("sponsor"):
+        payer_note += (" The tx FAILED after approval (target revert): the "
+                       "fee is still charged to the sponsor and quota stays "
+                       "consumed — confirm against quota records.")
+    elif status == "FAILED" and "DECLINED" in payer:
+        payer_note += (" The tx FAILED at the sponsor decline; the target "
+                       "never ran and no quota was consumed.")
     return {
         "hash": txhash, "found": True, "pending": False,
         "block": int(rc["blockNumber"], 16),

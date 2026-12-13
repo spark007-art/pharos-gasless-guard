@@ -1,0 +1,4 @@
+.venv-step2/
+__pycache__/
+.env
+*.env
