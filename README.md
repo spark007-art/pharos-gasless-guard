@@ -141,9 +141,13 @@ different Atlantic endpoint. Default: `https://atlantic.dplabs-internal.com`.
   Monitoring sponsor-address balance alone always reads zero — the pool
   monitor says so instead of guessing.
 - Bonus concurrency boundary was not run (optional; small added value
-  against quota risk). TargetedSponsor allowlisting was deliberately
-  skipped: it sponsors a deployed app contract, and this deliverable is
-  a preflight tool — boundaries are proven against ChallengeSponsor.
+  against quota risk). Boundaries are proven against ChallengeSponsor.
+  Update 2026-12-16 (after the 2026-12-14 form submission against
+  commit `f2d43caa`): a minimal rate-limited demo app,
+  `SparkGaslessDemo` at
+  `0x2E56BA79679f7876822BB93c0CDD46dE83bbb23A`, was deployed for the
+  TargetedSponsor allowlist request — see [`demo/`](demo/README.md).
+  It does not change the submitted Track 2 deliverable or evidence.
 - No private keys in this repo. Secret scan 2026-12-14 clean; only
   env-var names are referenced in `step2.py`. `.env`/`*.env` are
   gitignored.
@@ -164,5 +168,6 @@ different Atlantic endpoint. Default: `https://atlantic.dplabs-internal.com`.
 | `evidence-warmup.md` / `.json`, `manifest-warmup.json` | Warmup fee-attribution pack |
 | `manifest-example.json`, `evidence-report.*` | Demo manifest + report (not submission evidence) |
 | `verify.sh` | Reproducible live check of the read-only tool |
+| `demo/` | `SparkGaslessDemo` allowlist demo app: source, deployment + check-in proof, artifact (added 2026-12-16) |
 | `snapshots/` | Timestamped JSON balance/nonce snapshots |
 | `re/` | Reverse-engineering working files (disassembly, probes) |

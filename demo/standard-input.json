@@ -1,0 +1,25 @@
+{
+ "language": "Solidity",
+ "sources": {
+  "SparkGaslessDemo.sol": {
+   "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.26;\n\n/// @title SparkGaslessDemo\n/// @notice Minimal gasless demo app for the Build Gasless on Pharos\n///         challenge (Atlantic Testnet). It exists so TargetedSponsor can\n///         sponsor a real, rate-limited user action (`checkIn`) while the\n///         Track 2 preflight guard in this repository predicts sponsor\n///         decisions before signing.\n/// @dev Deliberately boring by design:\n///      - no value handling, no external calls, no loops, no token logic;\n///      - one check-in per address per hour (per-sender limit);\n///      - a global daily cap, so a sponsored pool cannot be drained by\n///        volume even though TargetedSponsor has no per-sender quota;\n///      - owner can pause check-ins (e.g. if sponsorship is abused).\ncontract SparkGaslessDemo {\n    uint256 public constant COOLDOWN = 1 hours;\n    uint256 public constant MAX_CHECKINS_PER_DAY = 1000;\n\n    address public immutable owner;\n    bool public paused;\n    uint256 public totalCheckIns;\n\n    mapping(address => uint256) public checkInsOf;\n    mapping(address => uint256) public lastCheckInAt;\n    mapping(uint256 => uint256) public checkInsOnDay;\n\n    event CheckedIn(address indexed user, uint256 userCheckIns, uint256 totalCheckIns);\n    event Paused(bool paused);\n\n    error PausedError();\n    error CooldownActive(uint256 retryAt);\n    error DailyCapReached(uint256 day);\n    error NotOwner();\n\n    constructor() {\n        owner = msg.sender;\n    }\n\n    /// @notice Record one gasless check-in for the caller.\n    /// @dev Reverts while paused, during the caller's cooldown, or once\n    ///      the global daily cap is reached. A reverting sponsored call\n    ///      still burns sponsor quota, which is exactly what the\n    ///      preflight guard in this repo is built to predict and avoid;\n    ///      `canCheckIn` exposes the same decision read-only.\n    function checkIn() external {\n        if (paused) revert PausedError();\n        uint256 last = lastCheckInAt[msg.sender];\n        if (last != 0 && block.timestamp < last + COOLDOWN) {\n            revert CooldownActive(last + COOLDOWN);\n        }\n        uint256 day = block.timestamp / 1 days;\n        if (checkInsOnDay[day] >= MAX_CHECKINS_PER_DAY) {\n            revert DailyCapReached(day);\n        }\n        lastCheckInAt[msg.sender] = block.timestamp;\n        checkInsOnDay[day] += 1;\n        totalCheckIns += 1;\n        uint256 mine = checkInsOf[msg.sender] + 1;\n        checkInsOf[msg.sender] = mine;\n        emit CheckedIn(msg.sender, mine, totalCheckIns);\n    }\n\n    /// @notice Read-only preview of whether `user` can check in now.\n    /// @return ok True if `checkIn` would succeed for `user`.\n    /// @return retryAt Earliest timestamp the user may check in again\n    ///         (0 when the blocker is not the cooldown).\n    function canCheckIn(address user) external view returns (bool ok, uint256 retryAt) {\n        if (paused) return (false, 0);\n        uint256 last = lastCheckInAt[user];\n        if (last != 0 && block.timestamp < last + COOLDOWN) {\n            return (false, last + COOLDOWN);\n        }\n        if (checkInsOnDay[block.timestamp / 1 days] >= MAX_CHECKINS_PER_DAY) {\n            return (false, 0);\n        }\n        return (true, 0);\n    }\n\n    /// @notice Pause or resume check-ins. Owner only.\n    function setPaused(bool paused_) external {\n        if (msg.sender != owner) revert NotOwner();\n        paused = paused_;\n        emit Paused(paused_);\n    }\n}\n"
+  }
+ },
+ "settings": {
+  "optimizer": {
+   "enabled": true,
+   "runs": 200
+  },
+  "evmVersion": "paris",
+  "outputSelection": {
+   "*": {
+    "*": [
+     "abi",
+     "evm.bytecode.object",
+     "evm.deployedBytecode.object",
+     "metadata"
+    ]
+   }
+  }
+ }
+}

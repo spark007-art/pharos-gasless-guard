@@ -1,0 +1,17 @@
+{
+ "contract": "SparkGaslessDemo",
+ "address": "0x2e56ba79679f7876822bb93c0cdd46de83bbb23a",
+ "deployer": "0x363B5FB560def98038d2450815be2216378453d4",
+ "txHash": "0x547c491bcc0dda0687312491f6ff0b4937b1a0f69c6d2107e2a54d8395971f0c",
+ "block": 34777004,
+ "chainId": 688689,
+ "gasUsed": 359105,
+ "effectiveGasPriceWei": 1000000000,
+ "compiler": "0.8.26+commit.8a97fa7a.Emscripten.clang",
+ "optimizer": {
+  "enabled": true,
+  "runs": 200
+ },
+ "evmVersion": "paris",
+ "explorer": "https://atlantic.pharosscan.xyz/address/0x2e56ba79679f7876822bb93c0cdd46de83bbb23a"
+}
