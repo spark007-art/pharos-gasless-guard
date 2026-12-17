@@ -1,0 +1,16 @@
+{
+ "contract": "0x2e56ba79679f7876822bb93c0cdd46de83bbb23a",
+ "targetedSponsor": "0x78e4F60a08118F57b63f063bAC296cC38a4adA66",
+ "sender": "0xb5171Df8206182d3d426F8978154C379B1dc4277",
+ "txHash": "0x7b5e1589e3e89572357be175c76fdefb427e90aa113f0544b554134e092c1ce2",
+ "block": 34834749,
+ "status": 1,
+ "type": "0x53",
+ "gasUsed": 78385,
+ "effectiveGasPriceWei": 1000000000,
+ "payer": "0x78e4f60a08118f57b63f063bac296cc38a4ada66",
+ "senderBalanceBeforeWei": 19835333000000000,
+ "senderBalanceAfterWei": 19835333000000000,
+ "senderDeltaWei": 0,
+ "explorer": "https://atlantic.pharosscan.xyz/tx/0x7b5e1589e3e89572357be175c76fdefb427e90aa113f0544b554134e092c1ce2"
+}

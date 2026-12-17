@@ -147,6 +147,10 @@ different Atlantic endpoint. Default: `https://atlantic.dplabs-internal.com`.
   `SparkGaslessDemo` at
   `0x2E56BA79679f7876822BB93c0CDD46dE83bbb23A`, was deployed for the
   TargetedSponsor allowlist request — see [`demo/`](demo/README.md).
+  Allowlist went live 2026-12-17 (final batch #5) and a gasless
+  type-`0x53` `checkIn()` from zero-budget Account C landed with
+  sender balance delta 0 wei (tx
+  `0x7b5e1589e3e89572357be175c76fdefb427e90aa113f0544b554134e092c1ce2`).
   It does not change the submitted Track 2 deliverable or evidence.
 - No private keys in this repo. Secret scan 2026-12-14 clean; only
   env-var names are referenced in `step2.py`. `.env`/`*.env` are
@@ -168,6 +172,6 @@ different Atlantic endpoint. Default: `https://atlantic.dplabs-internal.com`.
 | `evidence-warmup.md` / `.json`, `manifest-warmup.json` | Warmup fee-attribution pack |
 | `manifest-example.json`, `evidence-report.*` | Demo manifest + report (not submission evidence) |
 | `verify.sh` | Reproducible live check of the read-only tool |
-| `demo/` | `SparkGaslessDemo` allowlist demo app: source, deployment + check-in proof, artifact (added 2026-12-16) |
+| `demo/` | `SparkGaslessDemo` allowlist demo app: source, deployment, check-in + gasless proof, artifact (added 2026-12-16, allowlist live 2026-12-17) |
 | `snapshots/` | Timestamped JSON balance/nonce snapshots |
 | `re/` | Reverse-engineering working files (disassembly, probes) |

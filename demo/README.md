@@ -57,3 +57,26 @@ limits:
 # deploy (self-paid, Account A; keys from env file, never committed)
 .venv-step2/bin/python demo/deploy.py
 ```
+
+## Allowlist approved + gasless proof (2026-12-17)
+
+TargetedSponsor allowlist went live in final batch #5 (allowlist tx
+`0x9ebff571201dc2428fbcef3f6010d984eab4fd6c42e9a4530f07c2e9543c8b01`,
+block 34832794); `sponsoredTarget(SparkGaslessDemo)` returns the demo
+address itself.
+
+Gasless `checkIn()` proof, sent as a type-`0x53` sponsored tx from
+Account C (zero ChallengeSponsor budget, so sponsorship can only come
+from TargetedSponsor):
+
+| Field | Value |
+| --- | --- |
+| Tx | `0x7b5e1589e3e89572357be175c76fdefb427e90aa113f0544b554134e092c1ce2` (block 34834749, status 1) |
+| Sender | Account C `0xb5171Df8206182d3d426F8978154C379B1dc4277` |
+| Payer | TargetedSponsor `0x78e4F60a08118F57b63f063bAC296cC38a4adA66` |
+| Sender balance delta | **0 wei** (before == after) |
+| Explorer | https://atlantic.pharosscan.xyz/tx/0x7b5e1589e3e89572357be175c76fdefb427e90aa113f0544b554134e092c1ce2 |
+
+Machine-readable record: `gasless-proof.json`. Reproduce with
+`.venv-step2/bin/python demo/gasless-checkin.py check` (read-only) —
+`broadcast` refuses to re-send once `gasless-proof.json` exists.
